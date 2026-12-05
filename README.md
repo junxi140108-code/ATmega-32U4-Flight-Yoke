@@ -45,6 +45,8 @@ Alternatively, you can physically disconnect the 5 V line from the USBasp and po
 
 In the fuse configuration window, set all low fuse bits to `1` (left-click each bit). When all low fuse bits are `1`, the low fuse value will be `FF`.
 
-<img width="645" height="391" alt="Progisp fuse setting" src="https://github.com/user-attachments/assets/7bae113e-d9c6-40c6-866a-e9272fb3129c" />Configure the remaining fuse parameters according to the image above.
+<img width="645" height="391" alt="Progisp fuse setting" src="https://github.com/user-attachments/assets/7bae113e-d9c6-40c6-866a-e9272fb3129c" />
+
+Configure the remaining fuse parameters according to the image above.
 
 License: CC-BY
