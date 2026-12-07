@@ -11,7 +11,7 @@ Bootloader 使用 Progisp + USBasp 烧录。
 
 ⚠️ 重要提醒：
 USBasp 插在 PCB 上时，**不要同时给 PCB 接上 Type‑C！**
-Progisp 左侧状态栏显示 `High` = 由 USBasp 供电烧录；显示 `Low` = 使用 PCB 自身外接供电。
+Progisp 左侧状态栏显示 High = 由 USBasp 供电烧录；显示 Low = 使用 PCB 自身外接供电。
 
 你也可以断开 USBasp 的 5V，改用 Type‑C 供电（这种情况建议把 Progisp 切到 `Low`）。
 
@@ -39,7 +39,7 @@ After soldering all components, connect the USBasp to the PCB. Open Progisp and 
 
 ⚠️ Warning:
 Do NOT connect the Type-C cable to the PCB while the USBasp is attached!
-If the vertical indicator bar on the left side of Progisp shows `High`, power for programming comes from the USBasp. If it shows `Low`, the PCB uses its own external power supply.
+If the vertical indicator bar on the left side of Progisp shows High, power for programming comes from the USBasp. If it shows Low, the PCB uses its own external power supply.
 
 Alternatively, you can physically disconnect the 5 V line from the USBasp and power the board through Type-C. In this case, it is still recommended to set Progisp to `Low`.
 
