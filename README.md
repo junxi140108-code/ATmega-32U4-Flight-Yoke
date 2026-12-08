@@ -4,8 +4,6 @@ Zh-CN
 
 暂无 3D 打印模型。
 
-代码尚未完善。
-
 本项目 PCB 全部元件为 SMD 贴片元件，主控 ATmega32U4，使用 Arduino IDE 烧录固件；Bootloader 为 Caterina ATmega32U4-DFU。
 Bootloader 使用 Progisp + USBasp 烧录。
 
@@ -32,8 +30,6 @@ EN
 This is a flight joystick based on the ATmega32U4! It is fully open-source, a Boeing-style flight joystick built with my custom PCB and rotary potentiometers.
 
 3D-printable models are not yet available.
-
-The C++ Code are not yet available.
 
 All components on this PCB are SMD (Surface-Mounted Devices). The main microcontroller is the ATmega32U4. Firmware is flashed via the Arduino IDE, and the bootloader is Caterina ATmega32U4-DFU.
 
