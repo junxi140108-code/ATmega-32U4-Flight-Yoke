@@ -12,7 +12,7 @@
 #include <Joystick.h>
 #include <FastLED.h>
 
-#define RGBLed 25
+#define RGBLed A6
 #define NUM_LEDS 2
 #define analogpinY A5
 #define analogpinX A4
@@ -42,8 +42,8 @@ float afterValRX;                         // 滤波后的值
 
 const float ALPHA = 0.15;                 // 滤波系数，取值范围为0到1
 const unsigned long sampleGap = 10;       // 采样间隔，单位为毫秒
-const int Y_MIN = 20;                     // 定义Y轴的最小值
-const int Y_MAX = 900;                    // 定义Y轴的最大值
+const int Y_MIN = 10;                     // 定义Y轴的最小值
+const int Y_MAX = 1000;                   // 定义Y轴的最大值
 const int X_MIN = 0;                      // 定义X轴的最小值
 const int X_MAX = 1023;                   // 定义X轴的最大值
 const int Z_MIN = 0;                      // 定义Z轴的最小值
@@ -69,6 +69,7 @@ Joystick_ Yoke(JOYSTICK_DEFAULT_REPORT_ID,
     Serial.begin(115200);
     Yoke.begin();        // 初始化摇杆
     FastLED.addLeds<WS2812B, RGBLed, GRB>(leds, NUM_LEDS);
+    FastLED.setBrightness(25);  // 设置LED亮度为25
     FastLED.clear();
     
     rawValY = 0;             // 初始化原始值
@@ -131,9 +132,9 @@ Joystick_ Yoke(JOYSTICK_DEFAULT_REPORT_ID,
 
       Yoke.sendState();                 // 发送摇杆状态
 
-      if (outValY > 440 - 20 && outValY < 440 + 20)
+      if (outValY > 440 - 30 && outValY < 440 + 30)
       {
-      leds[0] = CRGB(35, 110, 210);            // 如果Y轴值在指定范围内，设置LED为冰蓝色
+      leds[0] = CRGB(100, 160, 200);            // 如果Y轴值在指定范围内，设置LED为冰蓝色
       }
       else
       {
@@ -142,25 +143,29 @@ Joystick_ Yoke(JOYSTICK_DEFAULT_REPORT_ID,
     
       if (outValX > 512 - 20 && outValX < 512 + 20)
       {
-      leds[1] = CRGB(35, 110, 210);            // 如果X轴值在指定范围内，设置LED为冰蓝色
+      leds[1] = CRGB(100, 160, 200);            // 如果X轴值在指定范围内，设置LED为冰蓝色
       }
       else
       {
       leds[1] = CRGB(215, 105, 12);               // 否则，设置LED为暖橙色
       }
 
-      Serial.print("AxisY: ");        //打印滤波后的Y轴值
-      Serial.print(outValY);
-      Serial.print(" AxisX: ");       //打印滤波后的X轴值
-      Serial.print(outValX);
-      Serial.print(" AxisZ: ");       //打印滤波后的Z轴值
-      Serial.println(outValZ);
-      Serial.print("AxisRY: ");       //打印滤波后的RY轴值
-      Serial.print(outValRY);
-      Serial.print(" AxisRZ: ");      //打印滤波后的RZ轴值
-      Serial.print(outValRZ);
-      Serial.print(" AxisRX: ");      //打印滤波后的RX轴值
-      Serial.println(outValRX);
+      if (millis() - lastUpdateTime >= 300)   // 每100毫秒打印一次滤波后的值
+      {
+        lastUpdateTime = millis();
+        Serial.print("AxisY: ");        //打印滤波后的Y轴值
+        Serial.print(outValY);
+        Serial.print(" AxisX: ");       //打印滤波后的X轴值
+        Serial.print(outValX);
+        Serial.print(" AxisZ: ");       //打印滤波后的Z轴值
+        Serial.println(outValZ);
+        Serial.print("AxisRY: ");       //打印滤波后的RY轴值
+        Serial.print(outValRY);
+        Serial.print(" AxisRZ: ");      //打印滤波后的RZ轴值
+        Serial.print(outValRZ);
+        Serial.print(" AxisRX: ");      //打印滤波后的RX轴值
+        Serial.println(outValRX);
+      }
     }
 
 
