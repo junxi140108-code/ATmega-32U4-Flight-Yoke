@@ -41,7 +41,7 @@ After soldering all components, connect the USBasp to the PCB. Open Progisp and 
 Do NOT connect the Type-C cable to the PCB while the USBasp is attached!
 If the vertical indicator bar on the left side of Progisp shows **High**, power for programming comes from the USBasp. If it shows "**Low**", the PCB uses its own external power supply.
 
-Alternatively, you can physically disconnect the 5 V line from the USBasp and power the board through Type-C. In this case, it is still recommended to set Progisp to `Low`.
+Alternatively, you can physically disconnect the 5V line from the USBasp and power the board through Type-C. In this case, it is still recommended to set Progisp to `Low`.
 
 In the fuse configuration window, set all low fuse bits to `1` (left-click each bit). When all low fuse bits are `1`, the low fuse value will be `FF`.
 
