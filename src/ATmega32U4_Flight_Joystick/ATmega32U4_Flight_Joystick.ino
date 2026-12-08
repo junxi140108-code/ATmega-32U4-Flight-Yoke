@@ -41,7 +41,7 @@ float afterValRZ;                         // 滤波后的值
 float afterValRX;                         // 滤波后的值
 
 const float ALPHA = 0.15;                 // 滤波系数，取值范围为0到1
-const unsigned long sampleGap = 100;      // 采样间隔，单位为毫秒
+const unsigned long sampleGap = 10;       // 采样间隔，单位为毫秒
 const int Y_MIN = 20;                     // 定义Y轴的最小值
 const int Y_MAX = 900;                    // 定义Y轴的最大值
 const int X_MIN = 0;                      // 定义X轴的最小值
